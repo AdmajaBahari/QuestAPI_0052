@@ -55,8 +55,17 @@ fun HostNavigasi(
         composable(
             DestinasiDetail.routeWithArgs,
             arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
-                type = NavType.IntType
-            })
+                composable(
+                    DestinasiEdit.routeWithArgs,
+                    arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                        type = NavType.IntType
+                    })
+                ) {
+                    EditSiswaScreen(
+                        navigateBack = kembaliKeHome,
+                        onNavigateUp = { navController.navigateUp() }
+                    )
+                }            })
         ) {
             DetailSiswaScreen(
                 navigateToEditItem = {
