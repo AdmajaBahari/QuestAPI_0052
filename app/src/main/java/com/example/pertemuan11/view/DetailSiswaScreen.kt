@@ -61,14 +61,23 @@ fun DetailDataSiswa(
     }
 }
 
+
 @Composable
-private fun BarisDetailData(
-    label: String,
-    isiData: String,
+private fun DeleteConfirmationDialog(
+    onDeleteConfirm: () -> Unit,
+    onDeleteCancel: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(modifier = modifier.fillMaxWidth()) {
-        Text(text = label, modifier = Modifier.weight(1f))
-        Text(text = isiData, fontWeight = FontWeight.Bold)
-    }
+    AlertDialog(
+        onDismissRequest = { },
+        title = { Text("Perhatian") },
+        text = { Text("Apakah anda yakin ingin menghapus data ini?") },
+        modifier = modifier,
+        dismissButton = {
+            TextButton(onClick = onDeleteCancel) { Text("Tidak") }
+        },
+        confirmButton = {
+            TextButton(onClick = onDeleteConfirm) { Text("Ya") }
+        }
+    )
 }
